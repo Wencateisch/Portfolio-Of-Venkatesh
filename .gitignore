@@ -1,0 +1,14 @@
+# Hallmark render artefacts
+.hallmark/
+
+# Android / Gradle
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+android/app/src/main/assets/public/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
