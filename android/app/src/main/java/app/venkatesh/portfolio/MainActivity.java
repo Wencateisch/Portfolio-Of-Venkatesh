@@ -39,7 +39,7 @@ public class MainActivity extends Activity {
     settings.setUseWideViewPort(true);
     settings.setLoadWithOverviewMode(false);
     settings.setCacheMode(WebSettings.LOAD_DEFAULT);
-    settings.setUserAgentString(settings.getUserAgentString() + " VenkateshPortfolio/1.0");
+    settings.setUserAgentString(settings.getUserAgentString() + " VenkateshPortfolio/1.0.1");
 
     web.setWebChromeClient(new WebChromeClient());
     web.setWebViewClient(new WebViewClient() {
@@ -58,6 +58,16 @@ public class MainActivity extends Activity {
           Toast.makeText(MainActivity.this, "No app can open that link.", Toast.LENGTH_SHORT).show();
         }
         return true;
+      }
+
+      @Override
+      public void onPageFinished(WebView view, String url) {
+        // Android WebView drops target="_blank"; make those links navigate in place
+        // so shouldOverrideUrlLoading can route them.
+        view.evaluateJavascript(
+          "(function(){var a=document.querySelectorAll('a[target=\"_blank\"]');for(var i=0;i<a.length;i++){a[i].removeAttribute('target');}})();",
+          null
+        );
       }
     });
 
